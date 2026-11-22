@@ -1,0 +1,11 @@
+.{
+    .name = .sqlite,
+    .version = "3.54.1",
+    .fingerprint = 0xb8bb8682a3e9428e, // Changing this has security and trust implications.
+    .paths = .{
+        "build.zig.zon",
+        "sqlite3.c",
+        "sqlite3.h",
+        "sqlite3ext.h",
+    },
+}
