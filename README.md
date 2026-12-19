@@ -22,11 +22,15 @@ command-line program. This repository leaves it out.
 The files come from release 3.54.1 of 2026-10-16. `sqlite3.h` names the
 check-in that upstream built it from, in `SQLITE_SOURCE_ID`:
 
-    2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+```text
+2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+```
 
 The archive is this one:
 
-    https://sqlite.org/2026/sqlite-amalgamation-3540100.zip
+```text
+https://sqlite.org/2026/sqlite-amalgamation-3540100.zip
+```
 
 sqlite.org publishes the SHA3-256 of every archive on its download page,
 <https://sqlite.org/download.html>. On 2026-11-22 the downloaded archive
@@ -51,14 +55,18 @@ The same files have these SHA-256 checksums, for a machine that has
 
 To check a clone, run one of these in it:
 
-    openssl dgst -sha3-256 sqlite3.c sqlite3.h sqlite3ext.h
-    sha256sum sqlite3.c sqlite3.h sqlite3ext.h
+```sh
+openssl dgst -sha3-256 sqlite3.c sqlite3.h sqlite3ext.h
+sha256sum sqlite3.c sqlite3.h sqlite3ext.h
+```
 
 ## Using it in a build
 
 Add the package to `build.zig.zon`, pinned by commit:
 
-    zig fetch --save git+https://github.com/gro-a-tog/sqlite#<commit>
+```sh
+zig fetch --save git+https://github.com/gro-a-tog/sqlite#<commit>
+```
 
 The package has no build script. A `build.zig` compiles `sqlite3.c` with the
 compile-time options it chooses and adds the directory that holds
@@ -73,9 +81,11 @@ module.addCSourceFile(.{
 module.addIncludePath(sqlite.path(""));
 ```
 
-[zig-sqlite](https://github.com/gro-a-tog/zig-sqlite/tree/master)
-compiles SQLite from this package and binds it for Zig. Its README lists the
-compile-time options it uses and why.
+[zig-sqlite3](https://github.com/gro-a-tog/zig-sqlite3) compiles SQLite
+from this package and binds it for Zig. Its README lists the compile-time
+options it uses, and its
+[docs/compiling.md](https://github.com/gro-a-tog/zig-sqlite3/blob/master/docs/compiling.md)
+says why it uses each one.
 
 ## Taking a new release
 
@@ -87,7 +97,9 @@ compile-time options it uses and why.
    so 3.54.1 is 3540100.
 2. Download the archive and compare its SHA3-256 with the page:
 
-       openssl dgst -sha3-256 sqlite-amalgamation-<number>.zip
+   ```sh
+   openssl dgst -sha3-256 sqlite-amalgamation-<number>.zip
+   ```
 
 3. Unpack it, and replace `sqlite3.c`, `sqlite3.h` and `sqlite3ext.h` with
    the files in it.
